@@ -1,0 +1,111 @@
+# ============================================================
+#  Decap CMS 配置文件
+#  管理后台：https://你的域名.netlify.app/admin/
+#  文档：https://decapcms.org/docs/
+# ============================================================
+
+# ---------- 后端：Netlify Git Gateway ----------
+backend:
+  name: git-gateway
+  branch: main
+  # 提交信息模板（中文）
+  commit_messages:
+    create: "📝 新增文章「{{slug}}」"
+    update: "✏️ 更新文章「{{slug}}」"
+    delete: "🗑 删除文章「{{slug}}」"
+    uploadMedia: "🖼 上传「{{path}}」"
+    deleteMedia: "🗑 删除资源「{{path}}」"
+
+# ---------- 媒体文件 ----------
+media_folder: "assets"
+public_folder: "/assets"
+
+# ---------- 编辑流程（可选：发布前需审核）----------
+publish_mode: editorial_workflow
+
+# ---------- 站点信息 ----------
+site_url: https://your-site.netlify.app
+display_url: https://your-site.netlify.app
+logo_url: /assets/avatar-placeholder.svg
+
+# ---------- 界面语言 ----------
+locale: "zh_Hans"
+
+# ============================================================
+#  集合定义
+# ============================================================
+collections:
+
+  # ==================== 博客文章 ====================
+  - name: "blog"
+    label: "博客文章"
+    label_singular: "文章"
+    folder: "posts"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "slug"
+    preview_path: "/post?slug={{slug}}"
+    summary: "{{title}} — {{date}} [{{tags}}]"
+    editor:
+      preview: true
+    fields:
+      - label: "URL 别名"
+        name: "slug"
+        widget: "string"
+        hint: "英文/拼音，文章的唯一链接标识符（如 hello-world）"
+        pattern:
+          - "^[a-zA-Z0-9_-]+$"
+          - "仅允许英文、数字、连字符(-) 和 下划线(_)"
+      - label: "标题"
+        name: "title"
+        widget: "string"
+      - label: "日期"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "标签"
+        name: "tags"
+        widget: "list"
+        default: []
+        field:
+          label: "标签"
+          name: "tag"
+          widget: "string"
+      - label: "摘要"
+        name: "summary"
+        widget: "text"
+        required: false
+      - label: "正文"
+        name: "body"
+        widget: "markdown"
+
+  # ==================== 网站设置 ====================
+  - name: "settings"
+    label: "网站设置"
+    editor:
+      preview: false
+    files:
+      - name: "site"
+        label: "通用设置"
+        file: "data/settings.json"
+        fields:
+          - label: "网站名称"
+            name: "siteName"
+            widget: "string"
+            default: "Your Name"
+          - label: "头像地址"
+            name: "avatar"
+            widget: "string"
+            default: "assets/avatar-placeholder.svg"
+            hint: "图片路径，如 assets/my-avatar.jpg 或外部链接"
+          - label: "GitHub 链接"
+            name: "github"
+            widget: "string"
+            default: "https://github.com"
+          - label: "强调色"
+            name: "accentColor"
+            widget: "color"
+            default: "#C29DA5"
+            hint: "用于按钮、链接、渐变文字的主色调"

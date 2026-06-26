@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="作品集与项目展示">
+  <title>作品集 — Your Name</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand" id="site-name">Your Name</a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav.home">首页</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">博客</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">作品集</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" title="切换语言 / Switch Language">EN</button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="切换暗色模式">🌓</button>
+    </div>
+  </nav>
+
+  <!-- 作品集 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up" data-aos-duration="600">
+        <h2 data-i18n="projects.page">作品集</h2>
+        <p data-i18n="projects.pageDesc">我做过的项目和作品</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><p id="footer-text">© 2026 Your Name.</p></div>
+  </footer>
+
+  <!-- 设置面板 -->
+  <button class="settings-gear" id="settings-gear" title="网站设置">⚙️</button>
+  <div class="settings-overlay" id="settings-overlay"></div>
+  <div class="settings-panel" id="settings-panel">
+    <div class="settings-header">
+      <h3 data-i18n="settings.title">网站设置</h3>
+      <p data-i18n="settings.desc">修改后自动保存，刷新不会丢失</p>
+      <button class="settings-close" id="settings-close">✕</button>
+    </div>
+    <div class="settings-body">
+      <label class="settings-field"><span data-i18n="settings.siteName">网站名称</span>
+        <input type="text" id="cfg-site-name" placeholder="Your Name"></label>
+      <label class="settings-field"><span data-i18n="settings.heroTitle">Hero 标题</span>
+        <input type="text" id="cfg-hero-name" placeholder="Your Name"></label>
+      <label class="settings-field"><span data-i18n="settings.subtitle">一句话介绍</span>
+        <input type="text" id="cfg-hero-subtitle" placeholder="写点东西"></label>
+      <label class="settings-field"><span data-i18n="settings.avatar">头像图片地址</span>
+        <input type="text" id="cfg-avatar" placeholder="assets/my-avatar.jpg"></label>
+      <label class="settings-field"><span data-i18n="settings.github">GitHub 链接</span>
+        <input type="text" id="cfg-github" placeholder="https://github.com/"></label>
+      <label class="settings-field"><span data-i18n="settings.twitter">Twitter 链接</span>
+        <input type="text" id="cfg-twitter" placeholder="https://twitter.com/"></label>
+      <label class="settings-field"><span data-i18n="settings.email">Email</span>
+        <input type="text" id="cfg-email" placeholder="hello@example.com"></label>
+      <button class="btn btn-outline" id="settings-reset" style="width:100%;margin-top:12px;" data-i18n="settings.reset">恢复默认设置</button>
+    </div>
+  </div>
+
+  <div class="custom-cursor" id="custom-cursor"></div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80, easing: 'ease-out-cubic' });</script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var grid = document.getElementById('project-grid');
+      if (!grid) return;
+
+      fetch('posts/projects.json')
+        .then(function (res) { return res.json(); })
+        .then(function (projects) {
+          if (!projects.length) {
+            grid.innerHTML = '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1;padding:40px 0;" data-i18n="projects.noProjects">暂无项目展示。</p>';
+            return;
+          }
+          var dirs = ['fade-right', 'fade-up', 'fade-left'];
+          grid.innerHTML = projects.map(function (p, idx) {
+            var imgHtml = p.image
+              ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '" class="project-img" loading="lazy">'
+              : '<div class="project-img" style="background:' + (p.bgGradient || 'var(--pink-light)') + ';display:flex;align-items:center;justify-content:center;font-size:2.5rem;">' + (p.emoji || '📁') + '</div>';
+            var tagsHtml = p.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
+            return '<article class="card project-card" data-aos="' + dirs[idx % 3] + '" data-aos-duration="600" data-aos-delay="' + (idx * 80) + '">'
+              + imgHtml
+              + '<div class="project-tags">' + tagsHtml + '</div>'
+              + '<h3><a href="' + escapeHtml(p.link || '#') + '" target="_blank" rel="noopener">' + escapeHtml(p.title) + '</a></h3>'
+              + '<p>' + escapeHtml(p.summary) + '</p>'
+              + '<a href="' + escapeHtml(p.link || '#') + '" class="btn btn-outline" target="_blank" rel="noopener">查看详情 →</a>'
+              + '</article>';
+          }).join('');
+          if (typeof AOS !== 'undefined' && AOS.refresh) setTimeout(function () { AOS.refresh(); }, 50);
+        })
+        .catch(function () {
+          grid.innerHTML = '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1;" data-i18n="projects.loadError">项目加载失败。</p>';
+        });
+
+      function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(text));
+        return div.innerHTML;
+      }
+    })();
+  </script>
+</body>
+</html>

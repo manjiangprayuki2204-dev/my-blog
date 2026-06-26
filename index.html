@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="个人博客与作品集">
+  <title>Your Name — 博客 & 作品集</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 粒子背景 -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==================== 底部横向画廊 ==================== -->
+  <aside class="side-gallery" id="side-gallery">
+    <span class="side-gallery-label" data-i18n="gallery.label">画廊</span>
+    <img src="assets/玫瑰.webp" class="gallery-thumb" alt="玫瑰" onclick="openLightbox('assets/玫瑰.webp')" title="玫瑰">
+    <div class="gallery-thumb-placeholder" title="添加图片">+</div>
+    <div class="gallery-thumb-placeholder" title="添加图片">+</div>
+    <div class="gallery-thumb-placeholder" title="添加图片">+</div>
+    <div class="gallery-thumb-placeholder" title="添加图片">+</div>
+    <div class="gallery-thumb-placeholder" title="添加图片">+</div>
+  </aside>
+
+  <!-- ==================== 右侧音乐播放器 ==================== -->
+  <aside class="music-player" id="music-player">
+    <div class="music-cover">
+      <img src="assets/玫瑰.webp" alt="cover">
+    </div>
+    <div class="music-info">
+      <span class="music-title" id="music-title"></span>
+      <span class="music-artist" id="music-artist"></span>
+    </div>
+    <div class="music-controls">
+      <button class="music-btn" id="btn-prev" title="上一首">⏮</button>
+      <button class="music-btn music-btn-play" id="btn-play" title="播放/暂停">▶</button>
+      <button class="music-btn" id="btn-next" title="下一首">⏭</button>
+    </div>
+    <div class="music-progress" id="music-progress-bar">
+      <div class="music-progress-fill" id="music-progress-fill"></div>
+    </div>
+    <div class="music-time">
+      <span id="music-current">0:00</span>
+      <span id="music-duration">0:00</span>
+    </div>
+    <div class="music-volume">
+      <span class="music-volume-icon">🔈</span>
+      <input type="range" class="music-volume-slider" id="music-volume" min="0" max="100" value="70">
+    </div>
+    <audio id="bg-music" preload="metadata"></audio>
+  </aside>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="预览">
+  </div>
+
+  <!-- ==================== 导航栏 ==================== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand" id="site-name">Your Name</a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav.home">首页</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">博客</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">作品集</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" title="切换语言 / Switch Language">EN</button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="切换暗色模式">🌓</button>
+    </div>
+  </nav>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero" data-aos="fade-up" data-aos-duration="800">
+    <div class="container">
+      <img src="assets/avatar-placeholder.svg" alt="Avatar" class="hero-avatar" id="hero-avatar"
+        onerror="this.style.display='none'"
+        data-aos="zoom-in" data-aos-delay="100" data-aos-duration="600">
+      <h1 class="hero-title" id="hero-title" data-i18n="hero.title"
+        data-aos="fade-up" data-aos-delay="200">你好，我是 Your Name 👋</h1>
+      <p class="hero-subtitle" id="hero-subtitle" data-i18n-sub="true"
+        data-aos="fade-up" data-aos-delay="300">写点东西 · 做点东西 · 记录生活</p>
+      <div class="hero-social" id="hero-social" data-aos="fade-up" data-aos-delay="400">
+        <a href="https://github.com" target="_blank" rel="noopener" title="GitHub" data-social="github">GH</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter" data-social="twitter">TW</a>
+        <a href="mailto:hello@example.com" title="Email" data-social="email">@</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 精选项目 ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up" data-aos-duration="600">
+        <h2 data-i18n="section.projects">精选项目</h2>
+        <p data-i18n="section.projects.desc">最近在做的和已完成的一些作品</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="project-grid">
+        <article class="card project-card" data-aos="fade-right" data-aos-duration="600">
+          <div class="project-img" style="background: linear-gradient(135deg, var(--pink-light), var(--pink-mid))">📦</div>
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span></div>
+          <h3><a href="#">项目名称一 / Project One</a></h3>
+          <p>项目的简短描述。A short description of the project.</p>
+          <a href="#" class="btn btn-outline" data-i18n="btn.detail">查看详情 →</a>
+        </article>
+
+        <article class="card project-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="150">
+          <div class="project-img" style="background: linear-gradient(135deg, var(--gray-light), var(--pink-light))">🎨</div>
+          <div class="project-tags"><span class="tag">Figma</span><span class="tag">Design</span></div>
+          <h3><a href="#">设计作品二 / Design Work II</a></h3>
+          <p>项目的简短描述。A short description of the project.</p>
+          <a href="#" class="btn btn-outline" data-i18n="btn.detail">查看详情 →</a>
+        </article>
+
+        <article class="card project-card" data-aos="fade-left" data-aos-duration="600" data-aos-delay="300">
+          <div class="project-img" style="background: linear-gradient(135deg, var(--pink-light), var(--gray))">✍️</div>
+          <div class="project-tags"><span class="tag">Vue</span><span class="tag">Python</span></div>
+          <h3><a href="#">项目名称三 / Project Three</a></h3>
+          <p>项目的简短描述。A short description of the project.</p>
+          <a href="#" class="btn btn-outline" data-i18n="btn.detail">查看详情 →</a>
+        </article>
+      </div>
+
+      <div class="section-cta" data-aos="fade-up" data-aos-delay="400">
+        <a href="projects.html" class="btn btn-primary" data-i18n="btn.allProjects">查看所有项目 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 最新文章 ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up" data-aos-duration="600">
+        <h2 data-i18n="section.posts">最新文章</h2>
+        <p data-i18n="section.posts.desc">最近的思考和记录</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="post-list">
+        <article class="post-item" data-aos="fade-right" data-aos-duration="600">
+          <div class="post-date">
+            <span class="day">25</span><span class="month-year">2026.06</span>
+          </div>
+          <div class="post-info">
+            <h3><a href="post.html?slug=hello-world">开始写作的第一天 / First Day Writing</a></h3>
+            <p class="post-excerpt">示例文章摘要。Sample post excerpt for preview.</p>
+            <div class="post-meta"><span class="tag">随笔</span><span class="tag">生活</span></div>
+          </div>
+        </article>
+
+        <article class="post-item" data-aos="fade-left" data-aos-duration="600" data-aos-delay="150">
+          <div class="post-date">
+            <span class="day">20</span><span class="month-year">2026.06</span>
+          </div>
+          <div class="post-info">
+            <h3><a href="post.html?slug=static-site-guide">搭建静态网站 / Build a Static Site</a></h3>
+            <p class="post-excerpt">从零开始搭建个人网站。Build a personal site from scratch.</p>
+            <div class="post-meta"><span class="tag">教程</span><span class="tag">前端</span></div>
+          </div>
+        </article>
+
+        <article class="post-item" data-aos="fade-right" data-aos-duration="600" data-aos-delay="300">
+          <div class="post-date">
+            <span class="day">15</span><span class="month-year">2026.06</span>
+          </div>
+          <div class="post-info">
+            <h3><a href="post.html?slug=reading-notes">设计中的细节 / Details in Design</a></h3>
+            <p class="post-excerpt">阅读笔记：关于设计细节。Reading notes on design details.</p>
+            <div class="post-meta"><span class="tag">阅读</span><span class="tag">设计</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-cta" data-aos="fade-up" data-aos-delay="400">
+        <a href="blog.html" class="btn btn-primary" data-i18n="btn.allPosts">阅读更多文章 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="footer">
+    <div class="container"><p id="footer-text">© 2026 Your Name.</p></div>
+  </footer>
+
+  <!-- ==================== 设置面板 ==================== -->
+  <button class="settings-gear" id="settings-gear" title="网站设置">⚙️</button>
+  <div class="settings-overlay" id="settings-overlay"></div>
+  <div class="settings-panel" id="settings-panel">
+    <div class="settings-header">
+      <h3 data-i18n="settings.title">网站设置</h3>
+      <p data-i18n="settings.desc">修改后自动保存，刷新不会丢失</p>
+      <button class="settings-close" id="settings-close">✕</button>
+    </div>
+    <div class="settings-body">
+      <label class="settings-field"><span data-i18n="settings.siteName">网站名称</span>
+        <input type="text" id="cfg-site-name" placeholder="Your Name"></label>
+      <label class="settings-field"><span data-i18n="settings.heroTitle">Hero 标题</span>
+        <input type="text" id="cfg-hero-name" placeholder="Your Name"></label>
+      <label class="settings-field"><span data-i18n="settings.subtitle">一句话介绍</span>
+        <input type="text" id="cfg-hero-subtitle" placeholder="写点东西"></label>
+      <label class="settings-field"><span data-i18n="settings.avatar">头像图片地址</span>
+        <input type="text" id="cfg-avatar" placeholder="assets/my-avatar.jpg"></label>
+      <label class="settings-field"><span data-i18n="settings.github">GitHub 链接</span>
+        <input type="text" id="cfg-github" placeholder="https://github.com/"></label>
+      <label class="settings-field"><span data-i18n="settings.twitter">Twitter 链接</span>
+        <input type="text" id="cfg-twitter" placeholder="https://twitter.com/"></label>
+      <label class="settings-field"><span data-i18n="settings.email">Email</span>
+        <input type="text" id="cfg-email" placeholder="hello@example.com"></label>
+      <button class="btn btn-outline settings-reset-btn" id="settings-reset" data-i18n="settings.reset">恢复默认设置</button>
+    </div>
+  </div>
+
+  <!-- 自定义光标 -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+
+  <!-- JS -->
+  <script>
+    function openLightbox(src) {
+      if (!src) return;
+      var lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e) {
+      if (e && e.target && e.target.tagName === 'IMG' && e.target.id === 'lightbox-img') return;
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80, easing: 'ease-out-cubic' });</script>
+  <script src="js/main.js"></script>
+</body>
+</html>

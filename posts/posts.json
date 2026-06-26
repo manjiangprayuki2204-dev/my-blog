@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "slug": "hello-world",
+    "title": "示例文章：开始写作的第一天",
+    "date": "2026-06-25",
+    "tags": ["随笔", "生活"],
+    "summary": "这是一篇示例文章，展示博客列表中的摘要效果。写一些吸引读者点击的内容……",
+    "file": "hello-world.md"
+  },
+  {
+    "id": 2,
+    "slug": "static-site-guide",
+    "title": "如何搭建一个静态个人网站",
+    "date": "2026-06-20",
+    "tags": ["教程", "前端"],
+    "summary": "从零开始，用纯 HTML/CSS/JS 搭建一个属于自己的个人网站，完全免费、无需后端……",
+    "file": "static-site-guide.md"
+  },
+  {
+    "id": 3,
+    "slug": "reading-notes",
+    "title": "阅读笔记：设计中的细节",
+    "date": "2026-06-15",
+    "tags": ["阅读", "设计"],
+    "summary": "最近读了一本关于设计细节的书，记录一些启发和思考……",
+    "file": "reading-notes.md"
+  },
+  {
+    "id": 4,
+    "slug": "2026-half-review",
+    "title": "我的 2026 上半年回顾",
+    "date": "2026-06-01",
+    "tags": ["随笔", "总结"],
+    "summary": "半年过去了，回顾一下读过的书、做过的项目和学到的东西……",
+    "file": "2026-half-review.md"
+  },
+  {
+    "id": 5,
+    "slug": "why-markdown",
+    "title": "为什么我喜欢用 Markdown 写作",
+    "date": "2026-05-18",
+    "tags": ["工具", "写作"],
+    "summary": "Markdown 让我专注于内容而非排版，聊聊我使用了三年的心得……",
+    "file": "why-markdown.md"
+  }
+]

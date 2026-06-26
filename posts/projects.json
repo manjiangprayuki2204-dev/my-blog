@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "个人网站模板",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "summary": "一个暖色文艺风的个人博客与作品集网站模板，支持暗色模式、Markdown 博客和在线设置面板。",
+    "link": "https://github.com",
+    "image": "",
+    "bgGradient": "linear-gradient(135deg, #EEDDE2 0%, #E5CCD3 100%)",
+    "emoji": "🌐"
+  },
+  {
+    "id": 2,
+    "title": "设计系统组件库",
+    "tags": ["Figma", "Design", "React"],
+    "summary": "一套可复用的 UI 组件库，包含按钮、表单、卡片、导航等，配套 Figma 设计稿。",
+    "link": "https://github.com",
+    "image": "",
+    "bgGradient": "linear-gradient(135deg, #C4BABA 0%, #D8C8C8 100%)",
+    "emoji": "🎨"
+  },
+  {
+    "id": 3,
+    "title": "Markdown 笔记工具",
+    "tags": ["Vue", "Electron", "Node.js"],
+    "summary": "一个跨平台的 Markdown 笔记应用，支持实时预览、标签管理和全文搜索。",
+    "link": "https://github.com",
+    "image": "",
+    "bgGradient": "linear-gradient(135deg, #E8D5D5 0%, #EEDDE2 100%)",
+    "emoji": "✍️"
+  },
+  {
+    "id": 4,
+    "title": "天气卡片生成器",
+    "tags": ["Python", "API", "Automation"],
+    "summary": "调用天气 API 自动生成精美的天气信息卡片，可嵌入博客或社交媒体。",
+    "link": "https://github.com",
+    "image": "",
+    "bgGradient": "linear-gradient(135deg, #D5D8E8 0%, #C8CCD8 100%)",
+    "emoji": "🌤️"
+  },
+  {
+    "id": 5,
+    "title": "RSS 阅读器",
+    "tags": ["React", "PWA"],
+    "summary": "一个轻量级的 RSS 订阅阅读器 PWA 应用，支持离线阅读和推送通知。",
+    "link": "https://github.com",
+    "image": "",
+    "bgGradient": "linear-gradient(135deg, #EEDDE2 0%, #D5C8D8 100%)",
+    "emoji": "📰"
+  },
+  {
+    "id": 6,
+    "title": "CLI 效率工具集",
+    "tags": ["Node.js", "CLI", "Tool"],
+    "summary": "一组命令行小工具：批量重命名、图片压缩、Markdown 转 PDF 等。",
+    "link": "https://github.com",
+    "image": "",
+    "bgGradient": "linear-gradient(135deg, #D8C8C8 0%, #C4BABA 100%)",
+    "emoji": "🛠️"
+  }
+]

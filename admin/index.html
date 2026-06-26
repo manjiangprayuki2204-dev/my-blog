@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容管理 — 网站后台</title>
+  <style>
+    /* 让 CMS 预览的排版接近网站实际风格 */
+    .css-1ry8b08-FrameHeader,
+    .css-1qjin3e-EditorContainer,
+    [class*="EditorContainer"] {
+      font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', serif;
+    }
+  </style>
+</head>
+<body>
+  <!-- Decap CMS 3.x -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- 自定义预览样式：让编辑预览匹配网站暖色调 -->
+  <script>
+    CMS.registerPreviewStyle('/css/style.css');
+    CMS.registerPreviewStyle('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+  </script>
+</body>
+</html>
