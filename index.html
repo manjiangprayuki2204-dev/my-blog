@@ -240,6 +240,20 @@
   </script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>AOS.init({ duration: 700, once: true, offset: 80, easing: 'ease-out-cubic' });</script>
+  <!-- Netlify Identity：让确认邮件 / 密码重置链接在首页也能生效 -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      netlifyIdentity.on('init', function (user) {
+        if (!user) {
+          netlifyIdentity.on('login', function () {
+            document.location.href = '/admin/';
+          });
+        }
+      });
+      netlifyIdentity.init();
+    }
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>
